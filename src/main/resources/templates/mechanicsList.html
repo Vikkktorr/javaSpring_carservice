@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Список механиков</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<h1>Список механиков</h1>
+
+<h2>Добавить нового механика:</h2>
+<form action="/mechanics/add" method="post">
+  <input type="text" name="surname" placeholder="Фамилия" required><br><br>
+  <input type="text" name="name" placeholder="Имя" required><br><br>
+  <input type="text" name="middleName" placeholder="Отчество (необязательно)"><br><br>
+
+  <label for="specializationId">Специализация:</label>
+  <select id="specializationId" name="specializationId" required>
+    <option value="">-- Выберите специализацию --</option>
+    <option th:each="spec : ${allSpecializations}"
+            th:value="${spec.idSpecialization}"
+            th:text="${spec.title}">
+    </option>
+  </select><br><br>
+
+  <button type="submit">Добавить механика</button>
+</form>
+
+<h2>Поиск механика по ID:</h2>
+<form action="/mechanics/searchById" method="get">
+  <input type="number" name="id" placeholder="Введите ID" required>
+  <button type="submit">Найти</button>
+</form>
+
+<h2>Поиск механиков по фамилии:</h2>
+<form action="/mechanics/searchBySurname" method="get">
+  <input type="text" name="surname" placeholder="Введите фамилию" required>
+  <button type="submit">Найти</button>
+</form>
+
+<h2>Поиск механиков по имени:</h2>
+<form action="/mechanics/searchByName" method="get">
+  <input type="text" name="name" placeholder="Введите имя" required>
+  <button type="submit">Найти</button>
+</form>
+
+<h2>Поиск механиков по ID специализации:</h2>
+<form action="/mechanics/searchBySpecializationId" method="get">
+  <input type="number" name="specializationId" placeholder="Введите ID специализации" required>
+  <button type="submit">Найти</button>
+</form>
+
+<h2>Все механики:</h2>
+<ul>
+  <li th:each="mechanic : ${mechanics}">
+    <span th:text="${mechanic.surname} + ' ' + ${mechanic.name} + ' (ID Специализации: ' + ${mechanic.specializationId} + ')'"></span>
+
+    <form action="/mechanics/update" method="post" style="display:inline;">
+      <input type="hidden" name="idMechanic" th:value="${mechanic.idMechanic}"/> <!-- ИСПРАВЛЕНО -->
+      <input type="text" name="surname" placeholder="Фамилия" required><br>
+      <input type="text" name="name" placeholder="Имя" required><br>
+      <input type="text" name="middleName" placeholder="Отчество (необязательно)"><br>
+      <input type="number" name="specializationId" placeholder="ID Специализации" required><br>
+      <button type="submit">Обновить</button>
+    </form>
+
+    <form action="/mechanics/delete" method="post" style="display:inline;">
+      <input type="hidden" name="idMechanic" th:value="${mechanic.idMechanic}"/> <!-- ИСПРАВЛЕНО -->
+      <button type="submit">Удалить</button>
+    </form>
+  </li>
+</ul>
+</body>
+</html>

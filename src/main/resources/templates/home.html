@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Автосервис</title>
+    <link rel="stylesheet" href="/CSS/main.css">
+
+</head>
+
+<style>
+    body {
+        font-family: sans-serif;
+        margin: 0;
+        background: linear-gradient(#151516, #000000);
+        color: #fff;
+    }
+
+    header {
+        padding: 20px;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+    }
+
+    .logo {
+        font-size: 24px;
+        font-weight: bold;
+        color: #33C2FF;
+    }
+
+    nav ul {
+        list-style: none;
+        padding: 0;
+        display: flex;
+    }
+
+    nav li {
+        margin-right: 30px;
+    }
+    nav li:last-child {
+        margin: 0;
+    }
+
+    nav a {
+        color: #c9c9c9;
+        text-decoration: none;
+        font-size: 16px;
+    }
+    nav a:hover {
+        color: rgb(0, 170, 255);
+    }
+
+    .main {
+        padding: 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-left: 50px;
+    }
+
+    .main-content {
+        width: 45%;
+    }
+
+    .main h1 {
+        font-size: 94px;
+        margin-bottom: 10px;
+    }
+
+    .main p {
+        font-size: 16px;
+        line-height: 1.6;
+        margin-bottom: 30px;
+        color: #e7e7e7;
+    }
+
+    .main .button {
+        background-color: #33C2FF;
+        color: #fff;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 30px;
+        font-size: 18px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+
+    }
+
+    .main .button:hover{
+        color: black;
+    }
+    .main-image {
+
+        position: absolute;
+        right: 0;
+    }
+
+    .main-image img {
+        width: 735px;
+        padding-right: 20px;
+        padding-top: 20px;
+
+    }
+
+    .costhr {
+        width: 35%;
+
+        padding: 30px 50px;
+        display: flex;
+
+    }
+    .costhr hr{
+        width: 1px;
+        height: 100px;
+        border: solid white 1px;
+        background-color: white;
+        border-radius: 40px;
+    }
+
+    .statistic {
+        text-align: center;
+    }
+
+    .statistic h2 {
+        font-size: 36px;
+        margin-bottom: 10px;
+    }
+
+    .statistic p {
+        font-size: 16px;
+        color: #aaa;
+    }
+
+    .services {
+        padding: 50px;
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+    .service-item {
+        background-color: #333;
+        padding: 20px;
+        text-align: center;
+        border-radius: 5px;
+    }
+
+    .service-item img {
+        width: 80%;
+        margin-bottom: 15px;
+        max-height: 100px;
+        object-fit: contain;
+    }
+
+    .service-item h3 {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+    .service-item a {
+        display: block;
+        color: #ddd;
+        text-decoration: none;
+        margin-top: 10px;
+    }
+
+    footer {
+        background-color: #111;
+        text-align: center;
+        padding: 20px;
+        font-size: 14px;
+        color: #777;
+    }
+    .gline{
+        color: #575757;
+        size: 0.1px;
+        width: 90%;
+        margin: 0 auto;
+    }
+
+    .strelka:hover {
+        color:#33C2FF;
+    }
+</style>
+<body>
+
+<header>
+    <div class="logo">
+        <span>&bull;</span> ZMechanics
+    </div>
+    <nav>
+        <ul>
+            <li><a href="#">Главная</a></li>
+            <li><a href="#">Услуги</a></li>
+            <li><a href="#">Цены</a></li>
+            <li><a href="#">Контакты</a></li>
+            <li><a href="/adminPanel">Панель Администратора</a></li>
+            <li><a href="/orders">Панель Механика</a></li>
+
+        </ul>
+
+    </nav>
+</header>
+
+<section class="main">
+    <div class="main-content">
+        <h1>Автосервис</h1>
+        <p>Бесплатный осмотр и консультация мастера. Гарантия на ремонт до 30 000 км!</p>
+        <a href="#" class="button">Записаться</a>
+    </div>
+    <div class="main-image">
+        <img src="/image/Group 11.png" alt="">
+    </div>
+</section>
+
+<section class="costhr">
+    <div class="statistic">
+        <h2>3900</h2>
+        <p>Стоимость полного ТО</p>
+    </div>
+    <hr>
+    <div class="statistic">
+        <h2>24/7</h2>
+        <p>Часы работы автосервиса</p>
+    </div>
+</section>
+
+<hr class="gline">
+<section class="services">
+    <div class="services-grid">
+        <div class="service-item">
+            <img src="/image/pngwing.com.png" alt="">
+            <h3>Замена дисков</h3>
+            <a class="strelka" href="#">→</a>
+        </div>
+        <div class="service-item">
+            <img src="/image/dviz.com.png" alt="">
+            <h3>Ремонт двигателя</h3>
+            <a class="strelka" href="#">→</a>
+        </div>
+        <div class="service-item">
+            <img src="/image/maslo.png" alt="">
+            <h3>Замена масла</h3>
+            <a class="strelka" href="#">→</a>
+        </div>
+        <div class="service-item">
+            <img src="/image/accum.png" alt="">
+            <h3>Замена аккумулятора</h3>
+            <a class="strelka" href="#">→</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2025 ZMechanics</p>
+</footer>
+
+</body>
+</html>

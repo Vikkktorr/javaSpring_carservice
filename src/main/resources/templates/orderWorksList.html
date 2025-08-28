@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Связи Заказов и Работ</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<h1>Связи Заказов и Работ</h1>
+
+<h2>Добавить новую связь:</h2>
+<form action="/orderworks/add" method="post">
+    <label for="orderId">Заказ:</label>
+    <select id="orderId" name="orderId" required>
+        <option value="">-- Выберите заказ --</option>
+        <option th:each="order : ${allOrders}"
+                th:value="${order.idOrder}"
+                th:text="'Заказ #' + ${order.idOrder} + ((${order.car != null}) ? ' (Авто: ' + ${order.car.brand} + ' ' + ${order.car.model} + ')' : ' (Авто: Не указан)')">
+        </option>
+    </select><br><br>
+
+    <label for="workId">Работа:</label>
+    <select id="workId" name="workId" required>
+        <option value="">-- Выберите работу --</option>
+        <option th:each="work : ${allWorks}"
+                th:value="${work.idWork}"
+                th:text="${work.title}">
+        </option>
+    </select><br><br>
+
+    <button type="submit">Добавить связь</button>
+</form>
+
+<h2>Поиск по ID заказа:</h2>
+<form action="/orderworks/searchByOrderId" method="get">
+    <input type="number" name="orderId" placeholder="Введите ID заказа" required>
+    <button type="submit">Найти</button>
+</form>
+
+<h2>Поиск по ID работы:</h2>
+<form action="/orderworks/searchByWorkId" method="get">
+    <input type="number" name="workId" placeholder="Введите ID работы" required>
+    <button type="submit">Найти</button>
+</form>
+
+<h2>Все связи заказов и работ:</h2>
+<ul>
+    <li th:each="orderWork : ${orderWorks}">
+        <span th:text="'ID: ' + ${orderWork.idWorksInOrder} + ', ID Заказа: ' + ${orderWork.orderId} + ', ID Работы: ' + ${orderWork.workId}"></span>
+
+        <!-- Форма для редактирования связи -->
+        <form action="/orderworks/update" method="post" style="display:inline;">
+            <input type="hidden" name="idWorksInOrder" th:value="${orderWork.idWorksInOrder}"/>
+
+            <label for="updateOrderId">Заказ:</label>
+            <input type="number" id="updateOrderId" name="orderId" th:value="${orderWork.orderId}" required><br>
+
+            <label for="updateWorkId">Работа:</label>
+            <input type="number" id="updateWorkId" name="workId" th:value="${orderWork.workId}" required><br>
+
+            <button type="submit">Обновить</button>
+        </form>
+
+        <!-- Форма для удаления связи -->
+        <form action="/orderworks/delete" method="post" style="display:inline;">
+            <input type="hidden" name="idWorksInOrder" th:value="${orderWork.idWorksInOrder}"/>
+            <button type="submit">Удалить</button>
+        </form>
+    </li>
+</ul>
+
+</body>
+</html>
+

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Список автомобилей</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<h1>Список автомобилей</h1>
+
+<form action="/cars/add" method="post">
+  <input type="text" name="stateNumber" placeholder="Гос. номер" required>
+  <input type="text" name="brand" placeholder="Марка" required>
+  <input type="text" name="model" placeholder="Модель" required>
+  <input type="text" name="yearOfRelease" placeholder="Год выпуска" required>
+  <button type="submit">Добавить автомобиль</button>
+</form>
+
+<h2>Поиск по ID:</h2>
+<form action="/cars/searchById" method="get">
+  <input type="number" name="idCar" placeholder="Введите ID" required>
+  <button type="submit">Найти</button>
+</form>
+
+<h2>Поиск по гос. номеру:</h2>
+<form action="/cars/searchByStateNumber" method="get">
+  <input type="text" name="stateNumber" placeholder="Введите гос. номер" required>
+  <button type="submit">Найти</button>
+</form>
+
+<h2>Все автомобили:</h2>
+<ul>
+  <li th:each="car : ${cars}">
+    <span th:text="${car.stateNumber} + ' - ' + ${car.brand} + ' ' + ${car.model} + ' (' + ${car.yearOfRelease} + ')'"></span>
+    <form action="/cars/update" method="post" style="display:inline;">
+      <input type="hidden" name="idCar" th:value="${car.idCar}"/>
+      <input type="text" name="stateNumber" placeholder="Гос. номер" required/>
+      <input type="text" name="brand" placeholder="Марка" required>
+      <input type="text" name="model" placeholder="Модель" required>
+      <input type="text" name="yearOfRelease" placeholder="Год выпуска" required>
+      <button type="submit">Обновить</button>
+    </form>
+    <form action="/cars/delete" method="post" style="display:inline;">
+      <input type="hidden" name="idCar" th:value="${car.idCar}"/>
+      <button type="submit">Удалить</button>
+    </form>
+  </li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Запчасти в заказах</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<h1>Запчасти в заказах</h1>
+
+<h2>Добавить запчасть к заказу:</h2>
+<form action="/orderautoparts/add" method="post">
+  <label for="orderId">Заказ:</label>
+  <select id="orderId" name="orderId" required>
+    <option value="">-- Выберите заказ --</option>
+    <option th:each="order : ${allOrders}"
+            th:value="${order.idOrder}"
+            th:text="'Заказ #' + ${order.idOrder} + ' (Авто: ' + ${order.car.brand} + ' ' + ${order.car.model} + ')'">
+    </option>
+  </select><br><br>
+
+  <label for="autopartId">Запчасть:</label>
+  <select id="autopartId" name="autopartId" required>
+    <option value="">-- Выберите запчасть --</option>
+    <option th:each="part : ${allAutoparts}"
+            th:value="${part.idAutopart}"
+            th:text="${part.title} + ' (' + ${part.price} + ' руб.)'">
+    </option>
+  </select><br><br>
+
+  <button type="submit">Добавить</button>
+</form>
+
+<h2>Поиск:</h2>
+<form action="/orderautoparts/searchByOrderId" method="get">
+  <label for="searchOrderId">По ID заказа:</label>
+  <input type="number" id="searchOrderId" name="orderId" placeholder="Введите ID заказа" required>
+  <button type="submit">Найти</button>
+</form>
+
+<form action="/orderautoparts/searchByAutopartId" method="get">
+  <label for="searchAutopartId">По ID запчасти:</label>
+  <input type="number" id="searchAutopartId" name="autopartId" placeholder="Введите ID запчасти" required>
+  <button type="submit">Найти</button>
+</form>
+
+<!-- ... остальная часть шаблона остается без изменений ... -->
+<h2>Все связи запчастей с заказами:</h2>
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Заказ</th>
+    <th>Запчасть</th>
+    <th>Цена запчасти</th>
+    <th>Действия</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="oa : ${orderAutoparts}">
+    <td th:text="${oa.idPartsInOrder}"></td>
+    <td>
+                <span th:unless="${oa.idPartsInOrder == editingId}"
+                      th:text="'Заказ #' + ${oa.order.idOrder}"></span>
+      <select th:if="${oa.idPartsInOrder == editingId}" name="orderId">
+        <option th:each="order : ${allOrders}"
+                th:value="${order.idOrder}"
+                th:selected="${order.idOrder == oa.orderId}"
+                th:text="'Заказ #' + ${order.idOrder} + ' (Авто: ' + ${order.car.brand} + ' ' + ${order.car.model} + ')'">
+        </option>
+      </select>
+    </td>
+    <td>
+                <span th:unless="${oa.idPartsInOrder == editingId}"
+                      th:text="${oa.autopart.title}"></span>
+      <select th:if="${oa.idPartsInOrder == editingId}" name="autopartId">
+        <option th:each="part : ${allAutoparts}"
+                th:value="${part.idAutopart}"
+                th:selected="${part.idAutopart == oa.autopartId}"
+                th:text="${part.title} + ' (' + ${part.price} + ' руб.)'">
+        </option>
+      </select>
+    </td>
+    <td th:text="${oa.autopart.price} + ' руб.'"></td>
+    <td>
+      <form th:if="${oa.idPartsInOrder == editingId}"
+            action="/orderautoparts/update" method="post" style="display:inline;">
+        <input type="hidden" name="idPartsInOrder" th:value="${oa.idPartsInOrder}"/>
+        <button type="submit">Сохранить</button>
+      </form>
+      <a th:unless="${oa.idPartsInOrder == editingId}"
+         th:href="@{/orderautoparts?editId={id}(id=${oa.idPartsInOrder})}">
+        <button>Редактировать</button>
+      </a>
+      <form action="/orderautoparts/delete" method="post" style="display:inline;">
+        <input type="hidden" name="idPartsInOrder" th:value="${oa.idPartsInOrder}"/>
+        <button type="submit">Удалить</button>
+      </form>
+      <a th:if="${oa.idPartsInOrder == editingId}"
+         th:href="@{/orderautoparts}">
+        <button>Отмена</button>
+      </a>
+    </td>
+  </tr>
+  </tbody>
+</table>
+</body>
+</html>

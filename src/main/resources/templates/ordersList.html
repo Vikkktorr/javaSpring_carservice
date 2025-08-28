@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Список заказов</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<h1>Список заказов</h1>
+
+<h2>Добавить новый заказ:</h2>
+<form action="/orders/add" method="post">
+  <label for="dateOfAcceptance">Дата принятия:</label>
+  <input type="date" id="dateOfAcceptance" name="dateOfAcceptance" required><br><br>
+
+  <label for="dateOfCompletion">Дата выполнения (необязательно):</label>
+  <input type="date" id="dateOfCompletion" name="dateOfCompletion"><br><br>
+
+  <label for="totalCost">Общая стоимость:</label>
+  <input type="number" step="0.01" id="totalCost" name="totalCost" required><br><br>
+
+  <label for="carId">Автомобиль:</label>
+  <select id="carId" name="carId" required>
+    <option value="">-- Выберите автомобиль --</option>
+    <option th:each="car : ${allCars}"
+            th:value="${car.idCar}"
+            th:text="${car.stateNumber} + ' - ' + ${car.brand} + ' ' + ${car.model}">
+    </option>
+  </select><br><br>
+
+  <label for="userId">Пользователь:</label>
+  <select id="userId" name="userId" required>
+    <option value="">-- Выберите пользователя --</option>
+    <option th:each="user : ${allUsers}"
+            th:value="${user.idUser}"
+            th:text="${user.surname} + ' ' + ${user.name} + ' (' + ${user.email} + ')'">
+    </option>
+  </select><br><br>
+
+  <button type="submit">Добавить заказ</button>
+</form>
+
+<h2>Поиск заказа по ID:</h2>
+<form action="/orders/searchById" method="get">
+  <input type="number" name="id" placeholder="Введите ID" required>
+  <button type="submit">Найти</button>
+</form>
+
+<h2>Поиск заказов по дате принятия:</h2>
+<form action="/orders/searchByDateOfAcceptance" method="get">
+  <label for="searchDateOfAcceptance">Дата принятия:</label>
+  <input type="date" id="searchDateOfAcceptance" name="dateOfAcceptance" required>
+  <button type="submit">Найти</button>
+</form>
+
+<h2>Поиск заказов по дате выполнения:</h2>
+<form action="/orders/searchByDateOfCompletion" method="get">
+  <label for="searchDateOfCompletion">Дата выполнения:</label>
+  <input type="date" id="searchDateOfCompletion" name="dateOfCompletion">
+  <button type="submit">Найти</button>
+</form>
+
+<h2>Поиск заказов по ID автомобиля:</h2>
+<form action="/orders/searchByCarId" method="get">
+  <input type="number" name="carId" placeholder="Введите ID автомобиля" required>
+  <button type="submit">Найти</button>
+</form>
+
+<h2>Поиск заказов по ID пользователя:</h2>
+<form action="/orders/searchByUserId" method="get">
+  <input type="number" name="userId" placeholder="Введите ID пользователя" required>
+  <button type="submit">Найти</button>
+</form>
+
+
+<h2>Все заказы:</h2>
+<ul>
+  <li th:each="order : ${orders}">
+        <span th:text="'ID: ' + ${order.idOrder} + ', Дата принятия: ' + ${order.dateOfAcceptance} +
+        ', Дата выполнения: ' + ${order.dateOfCompletion} + ', Стоимость: ' + ${order.totalCost} +
+        ', ID Автомобиля: ' + ${order.carId} + ', ID Пользователя: ' + ${order.userId}"></span>
+
+    <form action="/orders/update" method="post" style="display:inline;">
+      <input type="hidden" name="id" th:value="${order.idOrder}"/>
+
+      <label for="updateDateOfAcceptance">Дата принятия:</label>
+      <input type="date" id="updateDateOfAcceptance" name="dateOfAcceptance" required><br>
+
+      <label for="updateDateOfCompletion">Дата выполнения (необязательно):</label>
+      <input type="date" id="updateDateOfCompletion" name="dateOfCompletion"><br>
+
+      <label for="updateTotalCost">Общая стоимость:</label>
+      <input type="number" step="0.01" id="updateTotalCost" name="totalCost" required><br>
+
+      <label for="updateCarId">ID Автомобиля:</label>
+      <input type="number" id="updateCarId" name="carId" required><br>
+
+      <label for="updateUserId">ID Пользователя:</label>
+      <input type="number" id="updateUserId" name="userId" required><br>
+
+      <button type="submit">Обновить</button>
+    </form>
+
+    <form action="/orders/delete" method="post" style="display:inline;">
+      <input type="hidden" name="id" th:value="${order.idOrder}"/>
+      <button type="submit">Удалить</button>
+    </form>
+  </li>
+</ul>
+</body>
+</html>
+

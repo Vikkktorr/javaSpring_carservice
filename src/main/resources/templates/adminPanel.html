@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Панель администратора</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      background: linear-gradient(#151516, #000000);
+      color: #fff;
+      padding: 30px 50px;
+    }
+
+    h1, h2 {
+      color: #33C2FF;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #1a1a1a;
+      border-radius: 10px;
+      padding: 25px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(51, 194, 255, 0.1);
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(51, 194, 255, 0.2);
+    }
+
+    .card h3 {
+      color: #33C2FF;
+      margin-top: 0;
+      font-size: 1.5em;
+    }
+
+    .card p {
+      color: #c9c9c9;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #33C2FF;
+      color: #000;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: #1a9fd6;
+      transform: translateY(-2px);
+      box-shadow: 0 2px 8px rgba(51, 194, 255, 0.3);
+    }
+
+    .header {
+      margin-bottom: 50px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 50px;
+      color: #666;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+<div class="header">
+  <h1>Панель администратора</h1>
+  <p style="text-align: center; color: #c9c9c9;">Управление всеми аспектами системы</p>
+</div>
+
+<div class="dashboard">
+
+  <div class="card">
+    <h3>Управление заказами</h3>
+    <p>Создание, просмотр и редактирование заказов</p>
+    <a href="/orders" class="btn">Перейти к заказам</a>
+  </div>
+
+
+  <div class="card">
+    <h3>Работы по заказам</h3>
+    <p>Управление работами, связанными с заказами</p>
+    <a href="/orderworks" class="btn">Перейти к работам</a>
+  </div>
+
+
+  <div class="card">
+    <h3>Автозапчасти</h3>
+    <p>Управление складом запчастей</p>
+    <a href="/autoparts" class="btn">Перейти к запчастям</a>
+  </div>
+
+
+  <div class="card">
+    <h3>Автомобили</h3>
+    <p>Управление данными автомобилей</p>
+    <a href="/cars" class="btn">Перейти к автомобилям</a>
+  </div>
+
+
+  <div class="card">
+    <h3>Механики</h3>
+    <p>Управление профилями механиков</p>
+    <a href="/mechanics" class="btn">Перейти к механикам</a>
+  </div>
+
+
+  <div class="card">
+    <h3>Запчасти по заказам</h3>
+    <p>Управление запчастями в заказах</p>
+    <a href="/orderautoparts" class="btn">Перейти к запчастям</a>
+  </div>
+
+
+  <div class="card">
+    <h3>Механики по заказам</h3>
+    <p>Назначение механиков на заказы</p>
+    <a href="/ordermechanics" class="btn">Перейти к назначениям</a>
+  </div>
+
+
+  <div class="card">
+    <h3>Специализации</h3>
+    <p>Управление специализациями механиков</p>
+    <a href="/specializations" class="btn">Перейти к специализациям</a>
+  </div>
+
+
+  <div class="card">
+    <h3>Пользователи</h3>
+    <p>Управление учетными записями</p>
+    <a href="/users" class="btn">Перейти к пользователям</a>
+  </div>
+
+
+  <div class="card">
+    <h3>Виды работ</h3>
+    <p>Управление типами сервисных работ</p>
+    <a href="/works" class="btn">Перейти к видам работ</a>
+  </div>
+</div>
+
+<div class="footer">
+  <p>© 2025 Панель администратора автосервиса. Все права защищены.</p>
+</div>
+</body>
+</html>

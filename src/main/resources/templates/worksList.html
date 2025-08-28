@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Список работ</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<h1>Список работ</h1>
+
+<form action="/works/add" method="post">
+  <input type="text" name="title" placeholder="Название работы" required>
+  <input type="number" name="price" placeholder="Цена" step="0.01" required>
+  <button type="submit">Добавить работу</button>
+</form>
+
+<h2>Поиск по ID:</h2>
+<form action="/works/searchById" method="get">
+  <input type="number" name="idWork" placeholder="Введите ID" required>
+  <button type="submit">Найти</button>
+</form>
+
+<h2>Поиск по названию:</h2>
+<form action="/works/searchByTitle" method="get">
+  <input type="text" name="title" placeholder="Введите название" required>
+  <button type="submit">Найти</button>
+</form>
+
+<h2>Все работы:</h2>
+<ul>
+  <li th:each="work : ${works}">
+    <span th:text="${work.title} + ' - ' + ${work.price}"></span>
+    <form action="/works/update" method="post" style="display:inline;">
+      <input type="hidden" name="idWork" th:value="${work.idWork}"/>
+      <input type="text" name="title" placeholder="Название работы" required/>
+      <input type="number" name="price" placeholder="Цена" step="0.01" required>
+      <button type="submit">Обновить</button>
+    </form>
+    <form action="/works/delete" method="post" style="display:inline;">
+      <input type="hidden" name="idWork" th:value="${work.idWork}"/>
+      <button type="submit">Удалить</button>
+    </form>
+  </li>
+</ul>
+</body>
+</html>

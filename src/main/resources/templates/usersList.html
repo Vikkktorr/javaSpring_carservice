@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Список пользователей</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<h1>Список пользователей</h1>
+
+
+<h2>Добавить нового пользователя:</h2>
+<form action="/users/add" method="post">
+  <input type="email" name="email" placeholder="Email" required><br><br>
+  <input type="password" name="password" placeholder="Пароль" required><br><br>
+  <input type="text" name="surname" placeholder="Фамилия" required><br><br>
+  <input type="text" name="name" placeholder="Имя" required><br><br>
+  <input type="text" name="middleName" placeholder="Отчество (необязательно)"><br><br>
+  <input type="text" name="phoneNumber" placeholder="Номер телефона (необязательно)"><br><br>
+  <input type="number" name="roleId" placeholder="ID Роли" required><br><br>
+  <button type="submit">Добавить пользователя</button>
+</form>
+
+
+<h2>Поиск пользователя по ID:</h2>
+<form action="/users/searchById" method="get">
+  <input type="number" name="idUser" placeholder="Введите ID" required>
+  <button type="submit">Найти</button>
+</form>
+
+
+<h2>Поиск пользователя по Email:</h2>
+<form action="/users/searchByEmail" method="get">
+  <input type="email" name="email" placeholder="Введите Email" required>
+  <button type="submit">Найти</button>
+</form>
+
+<h2>Поиск пользователей по фамилии:</h2>
+<form action="/users/searchBySurname" method="get">
+  <input type="text" name="surname" placeholder="Введите фамилию" required>
+  <button type="submit">Найти</button>
+</form>
+
+
+<h2>Поиск пользователей по имени:</h2>
+<form action="/users/searchByName" method="get">
+  <input type="text" name="name" placeholder="Введите имя" required>
+  <button type="submit">Найти</button>
+</form>
+
+
+<h2>Поиск пользователей по ID роли:</h2>
+<form action="/users/searchByRoleId" method="get">
+  <input type="number" name="roleId" placeholder="Введите ID роли" required>
+  <button type="submit">Найти</button>
+</form>
+
+
+<h2>Все пользователи:</h2>
+<ul>
+  <li th:each="user : ${users}">
+    <span th:text="${user.surname} + ' ' + ${user.name} + ' (' + ${user.email} + ')'"></span>
+
+    <form action="/users/update" method="post" style="display:inline;">
+      <input type="hidden" name="idUser" th:value="${user.idUser}"/>
+      <input type="email" name="email" placeholder="Email" required><br>
+      <input type="password" name="password" placeholder="Пароль" required><br>
+      <input type="text" name="surname" placeholder="Фамилия" required><br>
+      <input type="text" name="name" placeholder="Имя" required><br>
+      <input type="text" name="middleName" placeholder="Отчество (необязательно)"><br>
+      <input type="text" name="phoneNumber" placeholder="Номер телефона (необязательно)"><br>
+      <input type="number" name="roleId" placeholder="ID Роли" required><br>
+      <button type="submit">Обновить</button>
+    </form>
+
+    <form action="/users/delete" method="post" style="display:inline;">
+      <input type="hidden" name="idUser" th:value="${user.idUser}"/>
+      <button type="submit">Удалить</button>
+    </form>
+  </li>
+</ul>
+</body>
+</html>

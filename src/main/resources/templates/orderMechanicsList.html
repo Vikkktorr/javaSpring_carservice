@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Связи Заказов и Механиков</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<h1>Связи Заказов и Механиков</h1>
+
+<h2>Добавить новую связь:</h2>
+<form action="/ordermechanics/add" method="post">
+  <label for="orderId">Заказ:</label>
+  <select id="orderId" name="orderId" required>
+    <option value="">-- Выберите заказ --</option>
+    <option th:each="order : ${allOrders}"
+            th:value="${order.idOrder}"
+            th:text="'Заказ #' + ${order.idOrder} + ((${order.car != null}) ? ' (Авто: ' + ${order.car.brand} + ' ' + ${order.car.model} + ')' : ' (Авто: Не указан)')">
+    </option>
+  </select><br><br>
+
+  <label for="mechanicId">Механик:</label>
+  <select id="mechanicId" name="mechanicId" required>
+    <option value="">-- Выберите механика --</option>
+    <option th:each="mechanic : ${allMechanics}"
+            th:value="${mechanic.idMechanic}"
+            th:text="${mechanic.name}">
+    </option>
+  </select><br><br>
+
+  <button type="submit">Добавить связь</button>
+</form>
+
+<h2>Поиск по ID заказа:</h2>
+<form action="/ordermechanics/searchByOrderId" method="get">
+  <input type="number" name="orderId" placeholder="Введите ID заказа" required>
+  <button type="submit">Найти</button>
+</form>
+
+<h2>Поиск по ID механика:</h2>
+<form action="/ordermechanics/searchByMechanicId" method="get">
+  <input type="number" name="mechanicId" placeholder="Введите ID механика" required>
+  <button type="submit">Найти</button>
+</form>
+
+<h2>Все связи заказов и механиков:</h2>
+<ul>
+  <li th:each="orderMechanic : ${orderMechanics}">
+    <span th:text="'ID: ' + ${orderMechanic.idOrderMechanics} + ', ID Заказа: ' + ${orderMechanic.orderId} + ', ID Механика: ' + ${orderMechanic.mechanicId}"></span>
+
+    <!-- Форма для редактирования связи -->
+    <form action="/ordermechanics/update" method="post" style="display:inline;">
+      <input type="hidden" name="idOrderMechanics" th:value="${orderMechanic.idOrderMechanics}"/>
+
+      <label for="updateOrderId">Заказ:</label>
+      <input type="number" id="updateOrderId" name="orderId" th:value="${orderMechanic.orderId}" required><br>
+
+      <label for="updateMechanicId">Механик:</label>
+      <input type="number" id="updateMechanicId" name="mechanicId" th:value="${orderMechanic.mechanicId}" required><br>
+
+      <button type="submit">Обновить</button>
+    </form>
+
+    <!-- Форма для удаления связи -->
+    <form action="/ordermechanics/delete" method="post" style="display:inline;">
+      <input type="hidden" name="idOrderMechanics" th:value="${orderMechanic.idOrderMechanics}"/>
+      <button type="submit">Удалить</button>
+    </form>
+  </li>
+</ul>
+
+</body>
+</html>
